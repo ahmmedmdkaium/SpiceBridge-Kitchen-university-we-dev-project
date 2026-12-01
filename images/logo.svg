@@ -1,0 +1,15 @@
+<!-- SpiceBridge Kitchen wordmark logo: a bridge arch over a chilli-red sun, drawn by hand in SVG -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" role="img" aria-labelledby="t">
+  <!-- Accessible title read by screen readers -->
+  <title id="t">SpiceBridge Kitchen logo</title>
+  <!-- Red circle = the chilli sun -->
+  <circle cx="32" cy="26" r="14" fill="#c8321e"/>
+  <!-- Bridge deck: a flat line crossing under the sun -->
+  <rect x="6" y="38" width="52" height="5" rx="2" fill="#1f3d2b"/>
+  <!-- Bridge arch: a curved path below the deck -->
+  <path d="M10 43 Q32 62 54 43" fill="none" stroke="#1f3d2b" stroke-width="4"/>
+  <!-- Wordmark part 1: Spice in red -->
+  <text x="68" y="34" font-family="Georgia, serif" font-size="26" font-weight="700" fill="#c8321e">Spice<tspan fill="#1f3d2b">Bridge</tspan></text>
+  <!-- Wordmark part 2: small tagline word -->
+  <text x="69" y="54" font-family="Arial, sans-serif" font-size="13" letter-spacing="4" fill="#6b5a3c">KITCHEN</text>
+</svg>

@@ -1,0 +1,393 @@
+/* ==========================================================================
+   FILE: css/style.css   (ONE shared stylesheet used by all six pages)
+   PROJECT: SpiceBridge Kitchen   AUTHOR: AHMMED MD KAIUM (ID 2025510423)
+   STRUCTURE: 1 Variables  2 Base  3 Layout  4 Header/Nav  5 Buttons
+              6 Cards  7 Forms  8 Tables/Results  9 Pantry  10 Footer
+              11 Responsive (phone) rules
+   ========================================================================== */
+
+/* ---------- 1. DESIGN TOKENS: every colour/size is defined once here and reused ---------- */
+:root {
+  /* Deep leaf green: used for headings, header and footer backgrounds. */
+  --green: #1f3d2b;
+  /* Chilli red: used for the main call-to-action buttons and accents. */
+  --red: #c8321e;
+  /* Darker red for hover state so the colour change is visible. */
+  --red-dark: #9c2414;
+  /* Saffron gold: used for highlights and badges. */
+  --gold: #e0a526;
+  /* Warm cream: the page background colour. */
+  --cream: #fbf5e6;
+  /* Pure white: card backgrounds. */
+  --white: #ffffff;
+  /* Almost-black brown: normal text colour (high contrast on cream). */
+  --ink: #2a2418;
+  /* Softer brown for secondary text such as captions. */
+  --muted: #5b4f38;
+  /* Pale green used to highlight the targeted pantry section and the featured card. */
+  --mint: #dcefd9;
+  /* Error colour (dark enough to read on white). */
+  --error: #a3140f;
+  /* Standard corner radius for cards and buttons. */
+  --radius: 0.75rem;
+  /* Standard gap between things. */
+  --gap: 1rem;
+}
+
+/* ---------- 2. BASE RULES ---------- */
+/* box-sizing: border-box makes width include padding and border, which makes layouts easier to predict. */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* The whole page: font, colours and comfortable line height. */
+body {
+  /* Remove the default 8px browser margin so the header touches the edges. */
+  margin: 0;
+  /* A readable system font stack: if the first font is missing, the next is used. */
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* 1.6 line height makes paragraphs easy to read. */
+  line-height: 1.6;
+  /* Cream background for the whole site. */
+  background: var(--cream);
+  /* Dark brown body text. */
+  color: var(--ink);
+}
+
+/* Headings use a serif font to give the site its own typographic identity. */
+h1, h2, h3 {
+  /* Georgia is a classic serif; "serif" is the fallback. */
+  font-family: Georgia, "Times New Roman", serif;
+  /* Green headings match the logo. */
+  color: var(--green);
+  /* Slightly tighter line height for big text. */
+  line-height: 1.2;
+}
+
+/* Images never become wider than their container (prevents sideways scrolling on phones). */
+img { max-width: 100%; height: auto; display: block; }
+
+/* Links: underlined and red so they are recognisable without relying on position. */
+a { color: var(--red-dark); text-underline-offset: 0.2em; }
+/* Hovering a link makes it green. */
+a:hover { color: var(--green); }
+
+/* VISIBLE FOCUS: any control reached with the keyboard gets a thick gold+green ring (accessibility requirement). */
+:focus-visible {
+  /* A 3px dark-green outline is visible on cream and on white. */
+  outline: 3px solid var(--green);
+  /* Move the outline slightly away from the element so it never hides text. */
+  outline-offset: 3px;
+  /* A gold glow around the outline helps on dark backgrounds too. */
+  box-shadow: 0 0 0 6px var(--gold);
+}
+
+/* ---------- 3. LAYOUT HELPERS ---------- */
+/* .wrap centres content and limits the line length on very wide screens. */
+.wrap {
+  /* Never wider than 68rem. */
+  max-width: 68rem;
+  /* Left and right auto margins centre the block. */
+  margin: 0 auto;
+  /* Inner space so text does not touch the screen edge on phones. */
+  padding: 0 1rem;
+}
+
+/* The main content area gets vertical breathing space. */
+main { padding: 2rem 0 3rem; }
+
+/* Skip link: hidden above the screen until a keyboard user tabs to it. */
+.skip-link {
+  /* Position it outside the viewport at first. */
+  position: absolute;
+  /* Moved up out of sight. */
+  top: -4rem;
+  /* A little to the left. */
+  left: 0.5rem;
+  /* Solid background so it is readable when it appears. */
+  background: var(--gold);
+  /* Dark text on gold. */
+  color: var(--ink);
+  /* Space inside the link. */
+  padding: 0.6rem 1rem;
+  /* Make sure it is above everything else. */
+  z-index: 10;
+}
+/* When the skip link receives focus it slides into view. */
+.skip-link:focus { top: 0.5rem; }
+
+/* A visually hidden class: content is still read by screen readers but not shown. */
+.visually-hidden {
+  /* Shrink to nothing. */
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  /* Clip anything that still shows. */
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Intro paragraph directly under the page title. */
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 46rem; }
+
+/* ---------- 4. HEADER AND MAIN NAVIGATION (identical on every page) ---------- */
+/* The dark green band at the top of every page. */
+.site-header {
+  /* Green background. */
+  background: var(--green);
+  /* Light text colour for anything without its own colour. */
+  color: var(--cream);
+  /* Thin gold line under the header as a brand detail. */
+  border-bottom: 4px solid var(--gold);
+}
+/* Row that holds the logo on the left and the navigation on the right. */
+.header-row {
+  /* Flexbox puts logo and nav side by side. */
+  display: flex;
+  /* Vertically centre both. */
+  align-items: center;
+  /* Push logo left and nav right. */
+  justify-content: space-between;
+  /* Allow wrapping so nothing is clipped on narrow screens. */
+  flex-wrap: wrap;
+  /* Space between wrapped lines. */
+  gap: 0.5rem 1rem;
+  /* Vertical padding. */
+  padding-top: 0.6rem; padding-bottom: 0.6rem;
+}
+/* The logo link: removes underline so only the picture shows. */
+.brand { display: inline-block; background: var(--cream); border-radius: var(--radius); padding: 0.2rem 0.8rem; }
+/* The logo image has a fixed comfortable height; width follows automatically. */
+.brand img { height: 3rem; width: auto; }
+
+/* The list of navigation links. */
+.main-nav ul {
+  /* Remove bullets and default indent. */
+  list-style: none; margin: 0; padding: 0;
+  /* Horizontal row of links. */
+  display: flex; flex-wrap: wrap; gap: 0.25rem;
+}
+/* Each navigation link looks like a pill. */
+.main-nav a {
+  /* Make the whole pill clickable. */
+  display: block;
+  /* Comfortable touch target (at least about 44px tall). */
+  padding: 0.6rem 0.9rem;
+  /* Pill shape. */
+  border-radius: 2rem;
+  /* Cream text on green. */
+  color: var(--cream);
+  /* No underline for nav pills (the pill itself shows it is a link). */
+  text-decoration: none;
+  /* Bold to improve readability. */
+  font-weight: 600;
+}
+/* Hover and the current page both get a gold background. */
+.main-nav a:hover, .main-nav a[aria-current="page"] { background: var(--gold); color: var(--ink); }
+
+/* The menu button is hidden on wide screens; the phone rules at the bottom show it. */
+.menu-toggle { display: none; }
+
+/* ---------- 5. BUTTONS: one shared .btn class + modifier classes ---------- */
+/* .btn is the shared look for every button and button-like link. */
+.btn {
+  /* Behave like a block that can have padding but still sit in a line. */
+  display: inline-block;
+  /* Roomy padding gives a big target. */
+  padding: 0.7rem 1.3rem;
+  /* Rounded corners. */
+  border-radius: var(--radius);
+  /* Solid border so the secondary style can show an outline. */
+  border: 2px solid var(--green);
+  /* Default look: white button with green text. */
+  background: var(--white); color: var(--green);
+  /* Match the page font (buttons do not inherit it by default). */
+  font: inherit; font-weight: 700;
+  /* Remove underline on link-buttons. */
+  text-decoration: none;
+  /* Show the hand pointer. */
+  cursor: pointer;
+}
+/* Hover for the default button. */
+.btn:hover { background: var(--mint); color: var(--green); }
+/* .btn--primary is the modifier: only buttons with BOTH classes become red. */
+.btn--primary { background: var(--red); border-color: var(--red); color: var(--white); }
+/* Darker red on hover. */
+.btn--primary:hover { background: var(--red-dark); border-color: var(--red-dark); color: var(--white); }
+/* A row of buttons with spacing and wrapping. */
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+
+/* ---------- 6. HERO, CARDS AND BADGES ---------- */
+/* Big introduction block on the home page. */
+.hero {
+  /* White card feel. */
+  background: var(--white);
+  /* Rounded corners. */
+  border-radius: var(--radius);
+  /* Inner space. */
+  padding: 2rem;
+  /* Left gold accent stripe. */
+  border-left: 8px solid var(--gold);
+  /* Soft shadow lifts it from the background. */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+/* Larger hero title. */
+.hero h1 { font-size: 2.4rem; margin-top: 0; }
+
+/* .card-list is the FLEX CONTAINER (the parent) for all cards. */
+.card-list {
+  /* Reset list styling because the container is a <ul>. */
+  list-style: none; margin: 1.5rem 0; padding: 0;
+  /* Enable flexbox on the parent. */
+  display: flex;
+  /* Cards wrap onto new rows when there is no more room. */
+  flex-wrap: wrap;
+  /* Gap between cards, both directions. */
+  gap: var(--gap);
+}
+/* .card is the CHILD: it follows the layout set on the parent. */
+.card {
+  /* Grow to fill the row, shrink if needed, ideal width 17rem => about 3 per row on desktop. */
+  flex: 1 1 17rem;
+  /* Maximum width so a lone card on the last row does not stretch too wide. */
+  max-width: 22rem;
+  /* White surface. */
+  background: var(--white);
+  /* Rounded corners. */
+  border-radius: var(--radius);
+  /* Thin border. */
+  border: 1px solid #e6d9b8;
+  /* Hide image corners that would poke out of the rounded edge. */
+  overflow: hidden;
+  /* Make the card a vertical flex column so the button can sit at the bottom. */
+  display: flex; flex-direction: column;
+}
+/* Modifier class: a featured card gets a pale green background and a gold border. */
+.card--featured { background: var(--mint); border: 2px solid var(--gold); }
+/* Card pictures stretch to the full card width so there is no empty strip beside them. */
+.card img { width: 100%; height: auto; }
+/* Inner padding of the card text area. */
+.card-body { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
+/* Card title. */
+.card h2, .card h3 { margin: 0 0 0.4rem; font-size: 1.25rem; }
+/* The card paragraph grows so that all buttons line up along the bottom. */
+.card p { margin: 0 0 0.8rem; flex: 1; }
+/* Small label chips (category, minutes, spice). */
+.badge {
+  /* Pill shape. */
+  display: inline-block; padding: 0.1rem 0.6rem; border-radius: 1rem;
+  /* Gold chip with dark text (good contrast). */
+  background: var(--gold); color: var(--ink); font-size: 0.85rem; font-weight: 700;
+  /* Space between chips. */
+  margin: 0 0.3rem 0.3rem 0;
+}
+/* Container for chips. */
+.meta { margin-bottom: 0.5rem; }
+
+/* Step-by-step "how it works" list with big numbers. */
+.steps { counter-reset: step; list-style: none; padding: 0; margin: 1.5rem 0; display: flex; flex-wrap: wrap; gap: var(--gap); }
+/* Each step is a box with a counter bubble. */
+.steps li { counter-increment: step; flex: 1 1 14rem; background: var(--white); border-radius: var(--radius); padding: 1rem 1rem 1rem 3.4rem; position: relative; border: 1px solid #e6d9b8; }
+/* The number bubble created by CSS. */
+.steps li::before { content: counter(step); position: absolute; left: 0.8rem; top: 0.9rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--red); color: var(--white); text-align: center; font-weight: 700; line-height: 1.9rem; }
+
+/* ---------- 7. FORMS (labels, fields, messages) ---------- */
+/* Form panel. */
+.panel { background: var(--white); border-radius: var(--radius); padding: 1.5rem; border: 1px solid #e6d9b8; max-width: 40rem; }
+/* Each label + field pair. */
+.field { margin-bottom: 1rem; }
+/* Labels are bold and sit above the field. */
+.field label, .field legend { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+/* All native controls share this look. */
+input[type="text"], input[type="email"], input[type="number"], input[type="search"], select, textarea {
+  /* Fill the available width. */
+  width: 100%;
+  /* Big enough to tap. */
+  padding: 0.65rem 0.8rem;
+  /* Visible border (needed for contrast). */
+  border: 2px solid var(--muted);
+  /* Rounded. */
+  border-radius: 0.5rem;
+  /* Inherit font so the text is not tiny on phones (16px+ prevents iOS zoom). */
+  font: inherit; background: var(--white); color: var(--ink);
+}
+/* Fieldset reset for the radio group. */
+fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+/* Radio choices sit in a row and wrap. */
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; }
+/* Radio label text is normal weight. */
+.choices label { font-weight: 400; display: inline-flex; align-items: center; gap: 0.4rem; margin: 0; }
+/* Small helper text under a field. */
+.hint { font-size: 0.9rem; color: var(--muted); margin: 0.2rem 0 0; }
+/* Error message under a field: colour + bold text + a symbol so colour is not the only cue. */
+.error { color: var(--error); font-weight: 700; margin: 0.3rem 0 0; }
+/* The invalid field itself gets a red thick border. */
+[aria-invalid="true"] { border-color: var(--error) !important; border-width: 3px !important; }
+/* Status line used by screen readers and sighted users (e.g. "3 dishes found"). */
+.status { font-weight: 700; color: var(--green); min-height: 1.6rem; }
+/* The filter bar on the recipes page: fields laid out in a row. */
+.filter-bar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; background: var(--white); border: 1px solid #e6d9b8; border-radius: var(--radius); padding: 1rem; }
+/* Each filter field can grow. */
+.filter-bar .field { flex: 1 1 14rem; margin: 0; }
+
+/* ---------- 8. RESULT AREAS AND TABLES ---------- */
+/* Box that shows a calculation result or a confirmation. */
+.result { background: var(--mint); border: 2px solid var(--green); border-radius: var(--radius); padding: 1.2rem; margin-top: 1.5rem; }
+/* Empty/neutral message box (before any calculation). */
+.notice { background: var(--white); border: 2px dashed var(--muted); border-radius: var(--radius); padding: 1rem; }
+/* Wrapper that lets wide tables scroll inside themselves on phones. */
+.table-scroll { overflow-x: auto; }
+/* Table base look. */
+table { border-collapse: collapse; width: 100%; background: var(--white); }
+/* Cells. */
+th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid #e6d9b8; }
+/* Header cells. */
+th { background: var(--green); color: var(--cream); }
+/* Total row in the shopping list. */
+tfoot td { font-weight: 700; background: var(--cream); }
+/* Two-column layout for recipe detail: ingredients beside the method. */
+.two-col { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+/* Each column. */
+.two-col > section { flex: 1 1 20rem; }
+/* Recipe illustration on the detail page. */
+.detail-img { border-radius: var(--radius); border: 2px solid var(--green); max-width: 26rem; width: 100%; }
+
+/* ---------- 9. PANTRY GUIDE (fragment targets) ---------- */
+/* Every guide section is a white card. */
+.pantry-section { background: var(--white); border: 2px solid #e6d9b8; border-radius: var(--radius); padding: 1rem 1.5rem; margin-bottom: 1rem; /* Leave room under the sticky header when jumping to a fragment. */ scroll-margin-top: 1rem; }
+/* THE :target RULE: the section whose id matches the URL fragment (#spices) is highlighted. */
+.pantry-section:target { background: var(--mint); border-color: var(--green); box-shadow: 0 0 0 4px var(--gold); }
+/* Quick links to every section sit in a row. */
+.jump-list { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 1rem 0; }
+
+/* ---------- 10. FOOTER ---------- */
+/* Green footer band. */
+.site-footer { background: var(--green); color: var(--cream); padding: 1.5rem 0; border-top: 4px solid var(--gold); }
+/* Footer links stay readable on green. */
+.site-footer a { color: var(--gold); }
+/* Footer text size. */
+.site-footer p { margin: 0.3rem 0; font-size: 0.95rem; }
+
+/* ---------- 11. RESPONSIVE RULES ---------- */
+/* Below 31rem (about 500px, a phone): cards become ONE column. */
+@media (max-width: 31rem) {
+  /* Cards fill the whole row and are no longer limited in width. */
+  .card { flex-basis: 100%; max-width: none; }
+  /* Shopping-list table: smaller text and tighter cells so all four columns fit a phone screen without clipping. */
+  table { font-size: 0.8rem; }
+  th, td { padding: 0.35rem 0.35rem; }
+  /* Less padding inside the result and form panels gives the table more width. */
+  .result, .panel { padding: 0.8rem; }
+  /* Fieldset legend aligned with other labels. */
+  fieldset legend { padding: 0; }
+  /* Smaller hero title and padding on phones. */
+  .hero { padding: 1.2rem; } .hero h1 { font-size: 1.8rem; }
+}
+/* Below 44rem (tablet/phone): the navigation collapses behind a Menu button. */
+@media (max-width: 44rem) {
+  /* Show the Menu button. */
+  .menu-toggle { display: inline-block; background: var(--gold); color: var(--ink); border: 0; border-radius: var(--radius); padding: 0.6rem 1rem; font: inherit; font-weight: 700; cursor: pointer; }
+  /* Make the nav take a whole row under the logo. */
+  .main-nav { flex-basis: 100%; }
+  /* The list is hidden until JavaScript adds the "open" class. */
+  .main-nav ul { display: none; flex-direction: column; }
+  /* When open, the list is shown vertically. */
+  .main-nav ul.open { display: flex; }
+}
+/* Respect visitors who ask their device to reduce motion: no smooth scrolling. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

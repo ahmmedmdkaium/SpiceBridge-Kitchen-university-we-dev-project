@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!-- Declares that this is an HTML5 document so browsers use standards mode. -->
+<html lang="en">
+<!-- lang="en" tells screen readers and translators the page language. -->
+<head>
+  <!-- Character encoding: UTF-8 supports English, Bangla and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Makes the page scale correctly on phones instead of showing a tiny desktop page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Page title: unique for every page; shown in the browser tab. -->
+  <title>Recipes · SpiceBridge Kitchen</title>
+  <!-- Short description of this page for search engines. -->
+  <meta name="description" content="Search and filter six halal South Asian student recipes.">
+  <!-- The ONE shared stylesheet used by all six pages. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- The visible part of the page starts here. -->
+<body>
+  <!-- Skip link: keyboard users can jump straight over the navigation to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: identical on every page so visitors always know where they are. -->
+  <header class="site-header">
+    <!-- .wrap centres the content; .header-row lays out logo and menu in one row. -->
+    <div class="wrap header-row">
+      <!-- Logo link: clicking it returns to the home page. The image has alt text. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="SpiceBridge Kitchen, home page" width="260" height="64"></a>
+      <!-- Menu button: visible only on phones (CSS). aria-controls links it to the list; aria-expanded reports open/closed. -->
+      <button class="menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      <!-- Main navigation landmark with an accessible name. -->
+      <nav class="main-nav" aria-label="Main">
+        <!-- Navigation items are a list (semantic HTML). -->
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="recipes.html" aria-current="page">Recipes</a></li>
+          <li><a href="planner.html">Meal planner</a></li>
+          <li><a href="pantry.html">Pantry guide</a></li>
+          <li><a href="contact.html">Request a pack</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <!-- Page title tells visitors where they are. -->
+      <h1>Recipe collection</h1>
+      <p class="lead">Six student-friendly dishes. Type to filter the list instantly, then open a recipe to see ingredients and method.</p>
+
+      <!-- FILTER BAR (Feature 1). It is a <div role="search"> so screen readers announce a search region. -->
+      <div class="filter-bar" role="search">
+        <!-- Field 1: text search. The label is tied to the input by for= and id=. -->
+        <div class="field">
+          <label for="search">Search by dish, ingredient or category</label>
+          <!-- type="search" is a native control; autocomplete="off" avoids the browser's history list covering results. -->
+          <input type="search" id="search" autocomplete="off" placeholder="Try: potato, egg, dessert">
+        </div>
+        <!-- Field 2: category drop-down menu. -->
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category">
+            <option value="all">All dishes</option>
+            <option value="Rice">Rice</option>
+            <option value="Curry">Curry</option>
+            <option value="Vegetarian">Vegetarian</option>
+            <option value="Dessert">Dessert</option>
+          </select>
+        </div>
+        <!-- Clear button: type="button" so it never submits anything. -->
+        <button class="btn" type="button" id="clear">Clear filter</button>
+      </div>
+
+      <!-- Live status: role="status" makes screen readers announce the new count politely after every change. -->
+      <p class="status" id="status" role="status"></p>
+
+      <!-- EMPTY STATE: shown by JavaScript when no dish matches. "hidden" keeps it invisible until then. -->
+      <div class="notice" id="empty" hidden>
+        <p><strong>No dish matches your search.</strong> Check the spelling, try a shorter word such as "chicken", or press <em>Clear filter</em> to see all dishes.</p>
+      </div>
+
+      <!-- The cards are created by js/recipes.js and placed into this empty list. -->
+      <ul class="card-list" id="results"></ul>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <!-- Project statement and student details -->
+      <p><strong>SpiceBridge Kitchen</strong> is an imagined student-run halal cooking club. It is a Web Programming practice project.</p>
+      <!-- Author line; the year is filled in by main.js -->
+      <p>Built by AHMMED MD KAIUM · Student ID 2025510423 · Software Engineering, Class 2551801 · © <span id="year">2026</span></p>
+    </div>
+  </footer>
+
+  <!-- Scripts are placed at the end and use defer so the elements they need already exist. -->
+  <script src="../js/recipes-data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/recipes.js" defer></script>
+</body>
+</html>

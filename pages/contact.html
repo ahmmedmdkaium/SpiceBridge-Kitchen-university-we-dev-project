@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Declares that this is an HTML5 document so browsers use standards mode. -->
+<html lang="en">
+<!-- lang="en" tells screen readers and translators the page language. -->
+<head>
+  <!-- Character encoding: UTF-8 supports English, Bangla and the yuan sign. -->
+  <meta charset="utf-8">
+  <!-- Makes the page scale correctly on phones instead of showing a tiny desktop page. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Page title: unique for every page; shown in the browser tab. -->
+  <title>Request a pack · SpiceBridge Kitchen</title>
+  <!-- Short description of this page for search engines. -->
+  <meta name="description" content="Request a halal ingredient pack for the dish you chose.">
+  <!-- The ONE shared stylesheet used by all six pages. -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<!-- The visible part of the page starts here. -->
+<body>
+  <!-- Skip link: keyboard users can jump straight over the navigation to the main content. -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: identical on every page so visitors always know where they are. -->
+  <header class="site-header">
+    <!-- .wrap centres the content; .header-row lays out logo and menu in one row. -->
+    <div class="wrap header-row">
+      <!-- Logo link: clicking it returns to the home page. The image has alt text. -->
+      <a class="brand" href="../index.html"><img src="../images/logo.svg" alt="SpiceBridge Kitchen, home page" width="260" height="64"></a>
+      <!-- Menu button: visible only on phones (CSS). aria-controls links it to the list; aria-expanded reports open/closed. -->
+      <button class="menu-toggle" type="button" aria-controls="nav-list" aria-expanded="false">Menu</button>
+      <!-- Main navigation landmark with an accessible name. -->
+      <nav class="main-nav" aria-label="Main">
+        <!-- Navigation items are a list (semantic HTML). -->
+        <ul id="nav-list">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="planner.html">Meal planner</a></li>
+          <li><a href="pantry.html">Pantry guide</a></li>
+          <li><a href="contact.html" aria-current="page">Request a pack</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <h1>Request an ingredient pack</h1>
+      <p class="lead">Tell us which dish you want and we will note it for the next club shopping trip. Your choice from the planner is already filled in.</p>
+      <p id="carried" class="hint" role="status"></p>
+
+      <form class="panel" id="contact-form" novalidate>
+        <!-- Field: name -->
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" autocomplete="name" aria-describedby="name-error">
+          <p class="error" id="name-error" hidden></p>
+        </div>
+        <!-- Field: email -->
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" autocomplete="email" aria-describedby="email-error">
+          <p class="error" id="email-error" hidden></p>
+        </div>
+        <!-- Field: dish (options added by contact.js) -->
+        <div class="field">
+          <label for="dish">Dish for the pack</label>
+          <select id="dish" aria-describedby="dish-error"></select>
+          <p class="error" id="dish-error" hidden></p>
+        </div>
+        <button class="btn btn--primary" type="submit">Send request</button>
+      </form>
+
+      <!-- LOCAL CONFIRMATION: names the visitor and dish; hidden until the form is valid. -->
+      <section class="result" id="confirm" tabindex="-1" aria-labelledby="confirm-title" hidden>
+        <h2 id="confirm-title">Request saved</h2>
+        <p id="confirm-text"></p>
+        <a class="btn" href="recipes.html">Browse more recipes</a>
+      </section>
+    </div>
+  </main>
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <!-- Project statement and student details -->
+      <p><strong>SpiceBridge Kitchen</strong> is an imagined student-run halal cooking club. It is a Web Programming practice project.</p>
+      <!-- Author line; the year is filled in by main.js -->
+      <p>Built by AHMMED MD KAIUM · Student ID 2025510423 · Software Engineering, Class 2551801 · © <span id="year">2026</span></p>
+    </div>
+  </footer>
+
+  <!-- Scripts are placed at the end and use defer so the elements they need already exist. -->
+  <script src="../js/recipes-data.js" defer></script>
+  <script src="../js/main.js" defer></script>
+  <script src="../js/contact.js" defer></script>
+</body>
+</html>

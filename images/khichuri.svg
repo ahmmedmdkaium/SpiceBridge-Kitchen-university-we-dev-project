@@ -1,0 +1,17 @@
+<!-- Illustration of a bowl of khichuri (decorative food art for SpiceBridge Kitchen) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+  <!-- Background tile -->
+  <rect width="320" height="200" fill="#f4e3a1"/>
+  <!-- Table shadow ellipse under the bowl -->
+  <ellipse cx="160" cy="165" rx="95" ry="12" fill="#00000022"/>
+  <!-- Bowl body (half circle) -->
+  <path d="M60 95 Q160 215 260 95 Z" fill="#fffaf0" stroke="#1f3d2b" stroke-width="4"/>
+  <!-- Food surface inside the bowl -->
+  <ellipse cx="160" cy="95" rx="100" ry="26" fill="#e0b84a" stroke="#1f3d2b" stroke-width="4"/>
+  <!-- Garnish dots on the food -->
+  <circle cx="125" cy="92" r="6" fill="#ffffff88"/><circle cx="165" cy="100" r="7" fill="#ffffff88"/><circle cx="200" cy="90" r="5" fill="#ffffff88"/>
+  <!-- Three steam lines rising from the bowl -->
+  <path d="M130 62 q-8 -14 0 -28" fill="none" stroke="#1f3d2b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M160 58 q-8 -14 0 -28" fill="none" stroke="#1f3d2b" stroke-width="3" stroke-linecap="round"/>
+  <path d="M190 62 q-8 -14 0 -28" fill="none" stroke="#1f3d2b" stroke-width="3" stroke-linecap="round"/>
+</svg>
